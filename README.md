@@ -1,36 +1,120 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Notate
+
+## Overview
+
+Notate is a real-time collaborative whiteboard and meeting room application designed for fast, reliable, and intuitive teamwork. It allows multiple users to join a shared room and interact on the same canvas simultaneously, with instant synchronization and a strong emphasis on correctness, low latency, and usability.
+
+The project intentionally focuses on core collaboration features without unnecessary complexity.
+
+---
+
+## Real-Time Collaborative Whiteboard & Meeting Rooms
+
+Notate satisfies the following requirements for a modern collaborative whiteboard system.
+
+### Room-Based Collaboration
+
+- Users can create or join a shared whiteboard room (In the app, i have called it as an Organisation) using a unique invite link sent to them by their organisation admin.
+- Each Organisation maintains an isolated environment with any number of whiteboards they want to work on in groups.
+- New users joining a room instantly receive the current canvas state.
+
+### Real-Time Synchronization
+
+- All interactions are synchronized in real time across connected clients.
+- Changes made by one user are reflected instantly for all other users in the same room.
+- WebSockets are used to ensure persistent connections and low-latency updates.
+
+### Whiteboard Interactions
+
+The whiteboard supports essential collaboration tools:
+
+- Freehand drawing
+- Erasing (by using the delete option which comes just by clicking on the object you want to remove)
+- Adding simple text
+- Adding simple shapes of rectangle and ellipse
+
+### Single Consistent State
+
+- Each room maintains multiple authoritative whiteboards with consistent state across each whiteboard.
+- All connected clients remain synchronized to the state.
+- State updates are applied deterministically to avoid conflicts or inconsistencies.
+
+### User Roles
+
+Basic roles are supported to keep collaboration simple:
+
+- Host
+- Participants
+
+No advanced permission systems are implemented by design.
+
+### Performance & User Experience
+
+- Optimized for smooth performance during concurrent interactions.
+- Designed to handle multiple users drawing or editing simultaneously.
+- Clean, intuitive, and responsive user interface focused on usability.
+
+---
+## Tech Stack
+
+- **Framework:** Next.js
+- **Database:** Convex
+- **Authentication:** Clerk
+- **Real-time Collaboration:** Liveblocks
+- **Styling:** Tailwind CSS
+- **UI Components:** Shadcn UI (Radix UI)
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
+
+Ensure you have Node.js installed on your machine.
+
+### Installation
+
+1. Clone the repository:
+   ```bash
+   git clone <repository-url>
+   cd notate
+   ```
+
+2. Install dependencies:
+   ```bash
+   npm install
+   ```
+
+### Environment Setup
+
+1. Create a `.env.local` file by copying the example:
+   ```bash
+   cp .env.example .env.local
+   ```
+
+2. Fill in the required environment variables in `.env.local`:
+   - **Convex:** Run `npx convex dev` to set up Convex and get the deployment URL.
+   - **Clerk:** Create a Clerk application and get the Publishable Key and Secret Key.
+   - **Liveblocks:** Create a Liveblocks project and get the Public and Secret Keys.
+
+### Running the App
+
+Run the development server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+```
+
+Run convex in separate terminal.
+
+```bash
+npx convex dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Project Structure
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `/app`: Next.js app router pages and API routes.
+- `/convex`: Convex backend functions and schema.
+- `/components`: React components.
+- `/liveblocks.config.ts`: Liveblocks configuration.
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
