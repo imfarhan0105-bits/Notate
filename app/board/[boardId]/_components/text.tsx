@@ -33,26 +33,20 @@ export const Text = ({
     layers.get(id)?.set("value", newValue);
   }, []);
 
-  /** Auto-grow height while typing (does NOT block manual resize) */
-  const autoGrowHeight = useMutation(
-    ({ storage }, newHeight: number) => {
-      const layers = storage.get("layers");
-      const layer = layers.get(id);
-      if (!layer) return;
+  /** Sync height with content */
+  const updateHeight = useMutation(({ storage }, newHeight: number) => {
+    const layers = storage.get("layers");
+    const layer = layers.get(id);
+    if (!layer) return;
 
-      const currentHeight = layer.get("height");
-      if (newHeight > currentHeight) {
-        layer.set("height", newHeight);
-      }
-    },
-    []
-  );
+    if (layer.get("height") !== newHeight) {
+      layer.set("height", newHeight);
+    }
+  }, []);
 
   const handleContentChange = (e: ContentEditableEvent) => {
-    const el = e.currentTarget;
-
-    updateValue(el.innerHTML);
-    autoGrowHeight(el.scrollHeight + 12);
+    updateValue(e.target.value);
+    updateHeight(Math.max(40, e.currentTarget.scrollHeight + 12));
   };
 
   return (
@@ -68,11 +62,12 @@ export const Text = ({
       }}
     >
       <ContentEditable
-        html={value || "Text"}
+        html={value || ""}
+        placeholder="Text"
         onChange={handleContentChange}
         onPointerDown={(e: React.PointerEvent) => onPointerDown(e, id)}
         className={cn(
-          "w-full h-full outline-none drop-shadow-md",
+          "w-full h-auto outline-none drop-shadow-md",
           font.className
         )}
         style={{

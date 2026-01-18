@@ -118,3 +118,6 @@ Open [http://localhost:3000](http://localhost:3000) with your browser to see the
 - `/components`: React components.
 - `/liveblocks.config.ts`: Liveblocks configuration.
 
+### Images of UI
+
+![alt text](<Screenshot (147).png>) ![alt text](<Screenshot (146).png>) ![alt text](<Screenshot (145).png>) ![alt text](<Screenshot (144).png>)![alt text](<Screenshot (149).png>)
